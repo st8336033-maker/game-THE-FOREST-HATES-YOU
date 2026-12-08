@@ -8,7 +8,6 @@ from levels_data import LEVELS
 from sound import SoundManager
 from assets import Assets, set_instance
 
-# Українська розкладка -> англійські клавіші керування
 CYR = {"ф": "a", "в": "d", "ц": "w", "і": "s", "ы": "s", "з": "p", "к": "r"}
 
 
@@ -41,7 +40,6 @@ class Game:
         self.change_scene(MenuScene(self))
         self.last = time.perf_counter()
 
-    # ---- ввід ----
     def _key(self, ev):
         ch = ev.char.lower() if ev.char else ""
         if len(ch) == 1 and ch in CYR:
@@ -52,7 +50,7 @@ class Game:
         k = self._key(ev)
         job = self._release_jobs.pop(k, None)
         if job:
-            self.root.after_cancel(job)       # автоповтор клавіші — не відпускання
+            self.root.after_cancel(job)
         if k == "m" and k not in self.keys:
             self.sound.toggle()
         if k not in self.keys:
@@ -72,7 +70,6 @@ class Game:
     def _on_motion(self, ev):
         self.mouse = (ev.x, ev.y)
 
-    # ---- цикл ----
     def change_scene(self, scene):
         self.scene = scene
         scene.on_enter()

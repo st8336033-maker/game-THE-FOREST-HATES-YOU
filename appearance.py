@@ -20,7 +20,6 @@ FIELDS = {"face": FACES, "outfit": OUTFITS, "outfit_color": OUTFIT_COLORS,
           "hat": HATS, "hat_color": HAT_COLORS, "skin": SKINS, "hair": HAIRS,
           "glasses": GLASSES, "extra": EXTRAS}
 
-# Готові персонажі (індекси зі списків вище)
 PRESETS = [
     ("Гравець", dict(face=0, outfit=5, outfit_color=9, hat=6, hat_color=8, skin=1, hair=0, glasses=1, extra=3)),
     ("Грибник", dict(face=5, outfit=5, outfit_color=9, hat=7, hat_color=1, skin=1, hair=0, glasses=1, extra=3)),

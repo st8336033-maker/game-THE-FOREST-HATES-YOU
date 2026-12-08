@@ -24,7 +24,6 @@ class GameScene(Scene):
         self.level = Level(level_index)
         self.reset()
 
-    # ---------- старт / перезапуск ----------
     def reset(self):
         lv = self.level
         self.lives = START_LIVES
@@ -68,7 +67,6 @@ class GameScene(Scene):
         self.state = "play"
         self.cam_x = self._target_cam()
 
-    # ---------- події ----------
     def on_key(self, key):
         if key in ("escape", "p"):
             if self.state == "play":
@@ -141,7 +139,6 @@ class GameScene(Scene):
     def next_level(self):
         self.game.change_scene(GameScene(self.game, self.level_index + 1))
 
-    # ---------- логіка ----------
     def update(self, dt):
         self.t += dt
         self.toast_t = max(0.0, self.toast_t - dt)
@@ -285,7 +282,6 @@ class GameScene(Scene):
             q[4] -= dt
         self.particles = [q for q in self.particles if q[4] > 0]
 
-    # ---------- малювання ----------
     def draw(self, c):
         lv, cam = self.level, self.cam_x
         th = lv.theme
@@ -327,7 +323,7 @@ class GameScene(Scene):
         assets = self.game.assets
         name = th["name"]
         sky = assets.get("sky_" + name)
-        if sky:                                   # картинки: небо + 3 шари паралакса
+        if sky: 
             c.create_image(0, 0, image=sky, anchor="nw")
             for layer in ("far", "mid", "near"):
                 img = assets.get("%s_%s" % (layer, name))
@@ -336,7 +332,7 @@ class GameScene(Scene):
                     y0 = LAYER_Y0[layer]
                     c.create_image(off, y0, image=img, anchor="nw")
                     c.create_image(off + W, y0, image=img, anchor="nw")
-        else:                                     # запасний варіант: фігурами
+        else:
             self.draw_background_shapes(c)
         extra = th["extra"]
         if extra == "snow":

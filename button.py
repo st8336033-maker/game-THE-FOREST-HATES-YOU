@@ -3,7 +3,6 @@ from utils import shade, bevel_box
 
 
 class Button:
-    """Піксельна кнопка, намальована на Canvas (клік мишкою). text може мати кілька рядків (\\n)."""
 
     def __init__(self, x, y, w, h, text, command, size=18, color="#3d7a3d", enabled=True):
         self.x, self.y, self.w, self.h = x, y, w, h

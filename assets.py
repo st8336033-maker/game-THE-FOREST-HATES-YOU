@@ -1,9 +1,3 @@
-"""Завантаження власних картинок (PNG). Якщо файлу немає — гра просто малює фігурами.
-Поклади файли в assets/images/:
-  menu_bg.png          — фон головного меню (960x560)
-  bg_forest.png, bg_dusk.png, bg_autumn.png, bg_swamp.png,
-  bg_night.png, bg_snow.png, bg_fire.png, bg_heart.png — фон рівня (960x560)
-"""
 import os
 import tkinter as tk
 

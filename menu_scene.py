@@ -10,12 +10,10 @@ from character_renderer import CharacterRenderer
 from utils import draw_gradient, shadow_text
 
 VIDEO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "menu_video")
-VIDEO_FPS = 10          # має збігатися з FPS у tools/make_menu_video.py
+VIDEO_FPS = 10 
 
 
 class MenuScene(Scene):
-    """Головний екран: зациклене відео на фоні, кнопки та персонаж.
-    Tkinter не грає відео, тому відео — це послідовність PNG-кадрів (assets/menu_video)."""
 
     def on_enter(self):
         self.t = 0.0
@@ -28,7 +26,7 @@ class MenuScene(Scene):
         self.idx = -1
         self.img = None
         self.pending = {}
-        rng = random.Random(7)                      # запасний фон, якщо кадрів немає
+        rng = random.Random(7) 
         self.trees = [(x, rng.randint(230, 340)) for x in (40, 175, 300, 500, 650, 790, 915)]
 
     # ---- відео ----
@@ -41,11 +39,11 @@ class MenuScene(Scene):
     def _advance_video(self):
         n = len(self.frames)
         idx = int(self.t * VIDEO_FPS) % n
-        if idx != self.idx:                          # настав час нового кадру
+        if idx != self.idx: 
             self.idx = idx
             self.img = self.pending.pop(idx, None) or self._load(idx)
             self.pending.clear()
-        else:                                        # решту часу готуємо наступний кадр
+        else:  
             nxt = (idx + 1) % n
             if nxt not in self.pending:
                 self.pending[nxt] = self._load(nxt)

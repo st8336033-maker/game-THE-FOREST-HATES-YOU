@@ -1,7 +1,3 @@
-"""Генератор картинок для гри (потрібен Pillow: pip install pillow).
-Запуск:  python tools/make_assets.py
-Створює PNG в assets/images/: небо, 3 шари паралакса, тайли землі, дерева, декор.
-Самій грі Pillow НЕ потрібен — вона просто читає готові PNG."""
 import math
 import os
 import random
@@ -11,8 +7,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from levels_data import THEMES  # noqa: E402
-from utils import shade, hex_to_rgb  # noqa: E402
+from levels_data import THEMES 
+from utils import shade, hex_to_rgb 
 
 OUT = os.path.join(ROOT, "assets", "images")
 os.makedirs(OUT, exist_ok=True)

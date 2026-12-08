@@ -1,8 +1,3 @@
-"""Перетворює відео для меню на послідовність PNG-кадрів (Tkinter не вміє грати відео).
-Потрібні: ffmpeg у PATH, Pillow, numpy.
-Запуск:  python tools/make_menu_video.py [шлях_до_відео.mp4]
-Кадри йдуть в assets/menu_video/frame_000.png ...
-Кінець відео плавно «розчиняється» в початок, щоб петля не смикалась."""
 import glob
 import os
 import shutil
@@ -16,7 +11,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "assets", "source", "menu_video.mp4")
 OUT = os.path.join(ROOT, "assets", "menu_video")
-FPS = 10          # кадрів на секунду (у грі теж має бути 10, див. menu_scene.py)
+FPS = 10          # кадрів на секунду
 FADE = 15         # скільки кадрів триває плавний перехід кінця в початок
 W, H = 960, 560
 

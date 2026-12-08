@@ -1,20 +1,16 @@
-"""Піксельний персонаж. Спрайт малюється в маленьку сітку пікселів (29x34),
-перетворюється на PhotoImage і збільшується без згладжування (zoom) — виходить справжній піксель-арт."""
 from collections import OrderedDict
 
 from appearance import FACES, OUTFITS, HATS, SKINS, OUTFIT_COLORS, HAT_COLORS, HAIRS, GLASSES, EXTRAS
 from utils import shade
 from pixel_character import draw_pixel_character
 
-STYLE = "pixel"        # "pixel" — піксель-арт, "vector" — стара версія фігурами
+STYLE = "pixel" 
 
-CW, CH = 29, 36            # розмір сітки спрайта
-OY = 2                     # запас зверху для капелюхів
-INK = "#1b1b24"            # колір контуру
+CW, CH = 29, 36 
+OY = 2
+INK = "#1b1b24"
 BOOT, PANTS = "#6b4a2b", "#3a4252"
 
-
-# ------------------------------------------------------------------ маленька «піксельна» графіка
 class Grid:
     def __init__(self):
         self.px = {}
@@ -78,8 +74,6 @@ def dots(g, pts, color):
     for x, y in pts:
         g.set(x, y, color)
 
-
-# ------------------------------------------------------------------ збирання персонажа
 def build_grid(ap, facing, face=None, pose="idle", frame=0):
     g = Grid()
     skin, oc, hc, hair = SKINS[ap.skin], OUTFIT_COLORS[ap.outfit_color], HAT_COLORS[ap.hat_color], HAIRS[ap.hair]
@@ -88,9 +82,9 @@ def build_grid(ap, facing, face=None, pose="idle", frame=0):
     face = face or FACES[ap.face][0]
 
     # анімація
-    by = 1 if (pose == "walk" and frame in (1, 2)) else 0          # тіло трохи підстрибує
+    by = 1 if (pose == "walk" and frame in (1, 2)) else 0  
     arm_l = arm_r = 0
-    leg_l = leg_r = (0, 0)                                          # (підйом, зсув вперед)
+    leg_l = leg_r = (0, 0) 
     if pose == "walk" and frame == 1:
         leg_l, arm_l, arm_r = (2, 1), 1, -1
     elif pose == "walk" and frame == 2:
